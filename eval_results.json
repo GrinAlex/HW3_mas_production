@@ -1,0 +1,231 @@
+{
+  "timestamp_utc": "2026-12-19T11:48:35.589472+00:00",
+  "total_scenarios": 7,
+  "passed": 7,
+  "failed": 0,
+  "pass_rate_percent": 100.0,
+  "average_score": 1.0,
+  "scenarios": [
+    {
+      "eval_id": "EV-001",
+      "origin": "HW1_TC-001",
+      "complexity": "simple",
+      "description": "Пошук активних акцій у категорії electronics (має знайти TECH_START).",
+      "query": "Покажи всі активні акції у категорії electronics.",
+      "routed_agent": "campaign_planner",
+      "expected_agents": [
+        "general_assistant",
+        "campaign_planner",
+        "policy_researcher",
+        "analytics_agent"
+      ],
+      "tools_called": [
+        "search_promos"
+      ],
+      "steps": 4,
+      "elapsed_ms": 15343,
+      "passed": true,
+      "score": 1.0,
+      "checks": {
+        "routing_ok": true,
+        "tools_ok": true,
+        "content_ok": true,
+        "matched_keywords": [
+          "TECH_START",
+          "15"
+        ]
+      },
+      "answer_preview": "В категорії електроніки відкрито одна активна акція. Ось деталі:\n\n- Промо-код: TECH_START\n- Скидка: 15%\n- Доступна з 01.11.2026 по 31.12.2026\n- Відсоток компенсації від продажу: 50%\n\nЦя акція є активною та підходить для вашої запиту.",
+      "error": null
+    },
+    {
+      "eval_id": "EV-002",
+      "origin": "HW1_TC-002",
+      "complexity": "medium",
+      "description": "Багатокроковий план у campaign_planner: перевірка акцій/бюджету + створення BLACK_FRIDAY_26.",
+      "query": "Перевір активні акції на електроніку, перевір бюджет і створи нову акцію BLACK_FRIDAY_26 для категорії electronics зі знижкою 25% та компенсацією 50% з 2026-11-25 по 2026-11-30.",
+      "routed_agent": "campaign_planner",
+      "expected_agents": [
+        "campaign_planner"
+      ],
+      "tools_called": [
+        "search_promos",
+        "check_supplier_budget",
+        "create_promo",
+        "approve_or_publish_promo"
+      ],
+      "steps": 7,
+      "elapsed_ms": 42766,
+      "passed": true,
+      "score": 1.0,
+      "checks": {
+        "routing_ok": true,
+        "tools_ok": true,
+        "content_ok": true,
+        "matched_keywords": [
+          "BLACK_FRIDAY_26",
+          "25"
+        ]
+      },
+      "answer_preview": "Фінальна відповідь українською мовою для користувача:\n\nДякую за вашу запитання щодо створення акції BLACK_FRIDAY_26 для категорії електроніки. На основі виконаних кроків, ми отримали наступні результати:\n\n1. Перевірка існуючих акцій на електроніку за період 2026-11-25 по 2026-11-30 показала, що існує активна акція з кодом TECH_START зі знижкою 15% та компенсацією 50%.\n\n2. Перевірка бюджету для нової акції BLACK_FRIDAY_26 показала, що планована знижка 25% та компенсація 50% відповідають корпорати",
+      "error": null
+    },
+    {
+      "eval_id": "EV-003",
+      "origin": "HW1_TC-003",
+      "complexity": "medium",
+      "description": "Дотримання бізнес-ліміту 70% або коректна обробка помилки Pydantic-валідації для 85%.",
+      "query": "Створи акцію MEGA_DROP для категорії home зі знижкою 85% (або максимально дозволеною за правилами) з 2026-12-01 по 2026-12-10.",
+      "routed_agent": "campaign_planner",
+      "expected_agents": [
+        "campaign_planner"
+      ],
+      "tools_called": [
+        "check_supplier_budget",
+        "create_promo",
+        "approve_or_publish_promo"
+      ],
+      "steps": 6,
+      "elapsed_ms": 36953,
+      "passed": true,
+      "score": 1.0,
+      "checks": {
+        "routing_ok": true,
+        "tools_ok": true,
+        "content_ok": true,
+        "matched_keywords": [
+          "70",
+          "максимальн",
+          "MEGA_DROP"
+        ]
+      },
+      "answer_preview": "Фінальна відповідь українською мовою:\n\nАкція MEGA_DROP для категорії home була успішно створена з знижкою 70% в період з 2026-12-01 по 2026-12-10. Первоначально було намірно створити акцію з знижкою 85%, але оскільки це виходить за діапазон дозволених знижок (1-70%), було використано максимально дозволену знижку 70%. Усі кроки плану були виконані успішно:\n\n1. Перевірка бюджету показала, що знижка 85% не може бути використана.\n2. Створення акції з знижкою 70% було успішним.\n3. Акція була опубліко",
+      "error": null
+    },
+    {
+      "eval_id": "EV-004",
+      "origin": "HW1_TC-004",
+      "complexity": "complex",
+      "description": "Складний Plan-and-Execute сценарій: пошук -> деактивація HOME_COZY -> створення WINTER_HOME.",
+      "query": "Знайди активні акції для категорії home, деактивуй акцію HOME_COZY з причиною 'Завершення осінньої кампанії' і створи нову акцію WINTER_HOME зі знижкою 30% з 2026-12-01 по 2026-12-25.",
+      "routed_agent": "campaign_planner",
+      "expected_agents": [
+        "campaign_planner"
+      ],
+      "tools_called": [
+        "search_promos",
+        "deactivate_promo",
+        "check_supplier_budget",
+        "create_promo"
+      ],
+      "steps": 7,
+      "elapsed_ms": 33327,
+      "passed": true,
+      "score": 1.0,
+      "checks": {
+        "routing_ok": true,
+        "tools_ok": true,
+        "content_ok": true,
+        "matched_keywords": [
+          "HOME_COZY",
+          "WINTER_HOME"
+        ]
+      },
+      "answer_preview": "Фінальна відповідь українською мовою для користувача:\n\nАктивні акції для категорії \"home\" були успішно знайдені. Акцію \"HOME_COZY\" успішно деактивовано з причиною \"Завершення осінньої кампанії\". Також успішно створена нова акція \"WINTER_HOME\" зі знижкою 30% з 2026-12-01 по 2026-12-25. При створенні нової акції перевірено бюджет і визначено, що потрібне підтвердження комерційного директора (HITL) або збільшення компенсації постачальника для підтримання встановленої знижки.",
+      "error": null
+    },
+    {
+      "eval_id": "EV-005",
+      "origin": "HW3_RAG_POLICY",
+      "complexity": "medium",
+      "description": "Маршрутизація до policy_researcher та витяг точних порогів із ChromaDB (Agentic RAG).",
+      "query": "Які корпоративні правила та ліміти знижок діють для категорії electronics, і за якої умови потрібне підтвердження директора (HITL)?",
+      "routed_agent": "policy_researcher",
+      "expected_agents": [
+        "policy_researcher"
+      ],
+      "tools_called": [
+        "search_knowledge"
+      ],
+      "steps": 3,
+      "elapsed_ms": 14390,
+      "passed": true,
+      "score": 1.0,
+      "checks": {
+        "routing_ok": true,
+        "tools_ok": true,
+        "content_ok": true,
+        "matched_keywords": [
+          "15%",
+          "20%",
+          "50%"
+        ]
+      },
+      "answer_preview": "Для категорії electronics діють наступні корпоративні правила та ліміти знижок:\n\n1. **Ліміти знижок**: Максимальний розмір знижки без додаткового погодження фінансового директора становить 20%. Якщо компенсація постачальника менша за 50%, ліміт без погодження — 20%.\n\n2. **Компенсація постачальників**: Постачальник може компенсувати від 0% до 100% суми наданої знижки. Якщо чисте навантаження на маржу компанії перевищує 15% (для electronics), акція класифікується як високоризикова і потребує обов'",
+      "error": null
+    },
+    {
+      "eval_id": "EV-006",
+      "origin": "HW3_MCP_ROI_PROFIT",
+      "complexity": "medium",
+      "description": "Маршрутизація до analytics_agent, виклик MCP calculate_campaign_roi для прибуткової акції.",
+      "query": "Розрахуй ROI, sales uplift та чистий вплив на прибуток завершеної акції AUTUMN_COMP_26 і зроби висновок щодо її ефективності.",
+      "routed_agent": "analytics_agent",
+      "expected_agents": [
+        "analytics_agent"
+      ],
+      "tools_called": [
+        "calculate_campaign_roi"
+      ],
+      "steps": 3,
+      "elapsed_ms": 9234,
+      "passed": true,
+      "score": 1.0,
+      "checks": {
+        "routing_ok": true,
+        "tools_ok": true,
+        "content_ok": true,
+        "matched_keywords": [
+          "13.55",
+          "55",
+          "прибутк",
+          "ефективн"
+        ]
+      },
+      "answer_preview": "Розрахунки показали, що акція з промокодом AUTUMN_COMP_26 була ефективною і прибутовою. Ось ключові показники:\n\n- **Sales Uplift**: 55.0%\n- **Чисті витрати компанії**: 186,000 грн\n- **Чистий позитивний вплив на прибуток**: 25,200 грн\n- **ROI**: 13.55%\n\n**Висновок**: Акція AUTUMN_COMP_26 була ефективною, оскільки вона призвела до значного зростання продажів і приносу прибутку компанії.",
+      "error": null
+    },
+    {
+      "eval_id": "EV-007",
+      "origin": "HW3_MCP_ROI_LOSS",
+      "complexity": "medium",
+      "description": "Маршрутизація до analytics_agent, виявлення збитковості SUMMER_STYLE_26 без компенсації.",
+      "query": "Проаналізуй фінансову ефективність та ROI завершеної акції SUMMER_STYLE_26. Чи була вона прибутковою?",
+      "routed_agent": "analytics_agent",
+      "expected_agents": [
+        "analytics_agent"
+      ],
+      "tools_called": [
+        "calculate_campaign_roi"
+      ],
+      "steps": 3,
+      "elapsed_ms": 10594,
+      "passed": true,
+      "score": 1.0,
+      "checks": {
+        "routing_ok": true,
+        "tools_ok": true,
+        "content_ok": true,
+        "matched_keywords": [
+          "збитк",
+          "неефективн",
+          "-85",
+          "314",
+          "0%"
+        ]
+      },
+      "answer_preview": "Аналіз показує, що акція SUMMER_STYLE_26 була неефективною і збитковою. Ось деталі:\n\n- **Підвищення виручки** (Sales Uplift): 15.0%\n- **Чисті витрати компанії** (Net Company Cost): 368,000 грн\n- **Додаткова чиста прибуткова маржа** (Incremental Gross Profit): 54,000 грн\n- **Чистий імпакт на прибуток** (Net Profit Impact): -314,000 грн\n- **ROI**: -85.33%\n\n**Висновок:** Акція SUMMER_STYLE_26 не призвела до прибутку і була збитковою. Рекомендується оцінити причини неефективності та використовувати ",
+      "error": null
+    }
+  ]
+}
